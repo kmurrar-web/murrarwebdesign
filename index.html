@@ -124,28 +124,59 @@
   .tick svg { width: 16px; height: 16px; }
   .fixes h3 { font-family: var(--body); font-size: 1.08rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; }
   .fixes p { color: var(--slate); }
+  .fixes li .tick { transition: background-color .25s ease, transform .25s ease; }
+  .fixes li .tick path { transition: stroke .25s ease; }
+  .fixes li:hover .tick { background: var(--green); transform: scale(1.08); }
+  .fixes li:hover .tick path { stroke: #fff; }
 
   /* prices: a price list, read top to bottom */
   .prices { border: 1px solid #D3D9DD; border-radius: 10px; background: var(--white); overflow: hidden; }
-  .price { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; padding: 24px 28px; border-top: 1px solid var(--line); align-items: baseline; }
+  .price { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; padding: 24px 28px; border-top: 1px solid var(--line); align-items: baseline;
+           transition: background-color .25s ease; }
+  .price::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--green);
+                   transform: scaleY(0); transition: transform .3s ease; }
+  .price:hover, .price:focus-within { background: #F7FAF8; }
+  .price:hover::before, .price:focus-within::before, .price.popular::before { transform: scaleY(1); }
+  .price .amt { transition: color .25s ease, transform .25s ease; }
+  .price:hover .amt, .price:focus-within .amt { color: var(--green); transform: translateX(-6px); }
+  .price .ask { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; white-space: nowrap; font: 600 0.9rem/1 var(--body); color: var(--green); text-decoration: none;
+                opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; }
+  .price .ask:hover { text-decoration: underline; }
+  .price:hover .ask, .price:focus-within .ask { opacity: 1; transform: none; }
+  .price p { grid-row: 2; }
   .price:first-child { border-top: 0; }
   .price h3 { font-size: 1.35rem; font-weight: 600; }
   .price .amt { font: 600 1.9rem/1 var(--display); font-variant-numeric: lining-nums; text-align: right; white-space: nowrap; }
   .price .amt small { font: 400 0.95rem var(--body); color: var(--slate); letter-spacing: 0; }
-  .price p { grid-column: 1 / -1; color: var(--slate); max-width: 64ch; }
-  .price.popular { background: #F7FAF8; box-shadow: inset 4px 0 0 var(--green); }
+  .price p { grid-column: 1; color: var(--slate); max-width: 64ch; }
+  .price.popular { background: #F7FAF8; }
   .price .tag { display: inline-block; margin-left: 10px; font: 600 0.75rem/1 var(--body); background: #E3EFE8; color: var(--green); border-radius: 999px; padding: 5px 10px; vertical-align: 3px; }
   .note { margin-top: 18px; color: var(--slate); font-size: 0.95rem; max-width: 70ch; }
 
   /* steps: a real sequence, so numbers */
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
-  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 18px; }
-  .steps li::before { content: counter(s); display: block; font: 600 2.4rem/1 var(--display); margin-bottom: 12px; color: var(--ink); }
+  .steps li { counter-increment: s; position: relative; padding-top: 18px; }
+  .steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink);
+                     transform-origin: left; transition: transform .6s ease; }
+  .steps.ready li::after { transform: scaleX(0); }
+  .steps.ready.shown li::after { transform: scaleX(1); }
+  .steps.ready.shown li:nth-child(2)::after { transition-delay: .2s; }
+  .steps.ready.shown li:nth-child(3)::after { transition-delay: .4s; }
+  .steps.ready.shown li:nth-child(4)::after { transition-delay: .6s; }
+  .steps li::before { content: counter(s); display: block; font: 600 2.4rem/1 var(--display); margin-bottom: 12px; color: var(--ink); transition: color .25s ease; }
+  .steps li:hover::before { color: var(--green); }
   .steps h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; letter-spacing: 0; }
   .steps p { color: var(--slate); }
 
   /* about */
-  .about .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .art { margin: 0; }
+  .art svg { width: 100%; height: auto; display: block; }
+  .art .shield { animation: float 5s ease-in-out infinite; transform-origin: 54px 50px; }
+  .art .phone { transition: transform .4s ease; }
+  .art:hover .phone { transform: translateY(-6px); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
   .about .copy { display: grid; gap: 16px; max-width: 60ch; }
   .about .copy p { color: #33414F; }
   .promises { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -180,6 +211,8 @@
     .steps { grid-template-columns: 1fr; }
     .price { grid-template-columns: 1fr; padding: 22px 20px; }
     .price .amt { text-align: left; }
+    .price .ask { grid-column: 1; grid-row: auto; justify-self: start; opacity: 1; transform: none; }
+    .price p { grid-row: auto; }
     .after .facts { grid-template-columns: 1fr 1fr; }
     .after .facts div:last-child { display: none; }
     section { padding: 64px 0; }
@@ -188,6 +221,8 @@
     html { scroll-behavior: auto; }
     .page { transition: none; }
     .before .marquee span { animation: none; padding-left: 12px; }
+    .art .shield { animation: none; }
+    .price, .price::before, .price .amt, .price .ask, .steps li::after { transition: none; }
   }
 </style>
 </head>
@@ -202,7 +237,7 @@
     <nav aria-label="Main">
       <a class="plain" href="#fixes">What I fix</a>
       <a class="plain" href="#prices">Prices</a>
-      <a class="plain" href="#about">About</a>
+      <a class="plain" href="#about">Security</a>
       <a class="btn" href="#contact">Email me</a>
     </nav>
   </div>
@@ -214,7 +249,7 @@
     <div class="wrap">
       <div>
         <h1 id="hero-title">Your website should bring in customers, not scare them off.</h1>
-        <p class="lede">I build and fix websites for small businesses: secure, easy to use on a phone, and quick to load. Fixed prices, written down before any work starts.</p>
+        <p class="lede">I build and fix websites for small businesses: secure, easy to use on a phone, and quick to load. Clear prices, agreed in writing before any work starts.</p>
         <div class="actions">
           <a class="btn" href="#contact">Get a free website check</a>
           <a class="btn ghost" href="#prices">See prices</a>
@@ -289,7 +324,7 @@
         <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div><h3>No easy way to get in touch</h3><p>A simple quote or booking form turns a visitor into a customer, even after you've closed for the day.</p></div></li>
         <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>No website at all</h3><p>A clean one-page site with your hours, services and a way to reach you is often all a local business needs.</p></div></li>
+          <div><h3>No website at all</h3><p>A clean site with your hours, services and a way to reach you is often all a local business needs.</p></div></li>
       </ul>
     </div>
   </section>
@@ -297,29 +332,29 @@
   <section id="prices" aria-labelledby="prices-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="prices-title">Fixed prices, agreed before I start</h2>
-        <p class="lede">No hourly billing and no surprise invoices. You get a written quote first, and nothing is charged until you say yes.</p>
+        <h2 id="prices-title">Clear prices, agreed before I start</h2>
+        <p class="lede">No hourly billing and no surprise invoices. You get a written quote first, and the price is agreed before any work starts.</p>
       </div>
       <div class="prices">
         <div class="price">
-          <h3>Quick fix</h3><div class="amt">$79</div>
-          <p>One problem solved on your current site: the "Not secure" warning, a page that breaks on phones, or out-of-date details.</p>
+          <h3>Quick fix</h3><div class="amt">$10–$80</div>
+          <p>One problem solved on your current site: the "Not secure" warning, a page that breaks on phones, or out-of-date details. The price depends on what's needed and how tricky it is.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
         </div>
         <div class="price">
-          <h3>One-page starter site</h3><div class="amt">$500</div>
-          <p>A single clean page with your services, hours, location and a contact form. Good for a business with no site yet.</p>
+          <h3>Starter site</h3><div class="amt">$250</div>
+          <p>A clean site with your services, hours, location and a contact form. Good for a business with no site yet.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
         </div>
         <div class="price popular">
-          <h3>Business site redesign <span class="tag">Most asked for</span></h3><div class="amt">$1,000</div>
-          <p>A modern 4–5 page site, built from scratch: phone-friendly, secure, fast, and with a quote request form.</p>
+          <h3>Business site reconstruct <span class="tag">Most popular</span></h3><div class="amt">$500–$1,000</div>
+          <p>Your site rebuilt from scratch as a modern 4–5 page site: phone-friendly, secure, fast, and with a quote request form. The price depends on what you need.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
         </div>
         <div class="price">
-          <h3>Booking or quote add-on</h3><div class="amt">$200</div>
-          <p>Let customers request a booking or a quote straight from your site, sent to your email.</p>
+          <h3>Booking or quote add-on</h3><div class="amt">$200–$500</div>
+          <p>Let customers book or request a quote straight from your site, sent to your email. The price depends on the setup.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
         </div>
         <div class="price">
-          <h3>Care plan</h3><div class="amt">$40 <small>/ month</small></div>
-          <p>I keep your site secure and up to date, and make small changes whenever you email me. Cancel any time.</p>
+          <h3>Care &amp; audit</h3><div class="amt">$40 <small>/ month</small></div>
+          <p>Each month I keep your site secure and up to date, check its speed and security, and make small changes when you email me. Cancel any time.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
         </div>
       </div>
       <p class="note">Your domain and hosting stay in your name, so you're never locked in to working with me.</p>
@@ -332,22 +367,53 @@
         <h2 id="steps-title">How it works</h2>
       </div>
       <ol class="steps">
-        <li><h3>Email me</h3><p>Send your web address, or tell me about your business if you don't have a site.</p></li>
-        <li><h3>Get a free check and quote</h3><p>I reply with what I'd fix and a fixed price. No obligation.</p></li>
-        <li><h3>I build it</h3><p>You see a private preview and can ask for changes before anything goes live.</p></li>
-        <li><h3>It goes live</h3><p>You approve it, it launches, and you pay. Then it's yours.</p></li>
+        <li><h3>Get a free quote</h3><p>Email me your web address or what you need. I reply with what I'd do and the price.</p></li>
+        <li><h3>Pay a deposit</h3><p>A deposit locks in your spot so I can start building.</p></li>
+        <li><h3>I build it</h3><p>You get a private preview and can ask for changes before anything goes live.</p></li>
+        <li><h3>Pay the rest, it goes live</h3><p>Once you're happy, you pay the balance and your site launches. Then it's yours.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <h2 id="about-title">Hi, I'm Karim</h2>
+      <figure class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 300" role="presentation">
+          <!-- laptop-style browser -->
+          <rect x="30" y="30" width="320" height="234" rx="12" fill="#fff" stroke="#C9D1D6"/>
+          <rect x="30" y="30" width="320" height="28" rx="12" fill="#EEF1F3"/><rect x="30" y="46" width="320" height="12" fill="#EEF1F3"/>
+          <circle cx="48" cy="44" r="4" fill="#CBD2D7"/><circle cx="62" cy="44" r="4" fill="#CBD2D7"/><circle cx="76" cy="44" r="4" fill="#CBD2D7"/>
+          <rect x="96" y="36" width="230" height="16" rx="8" fill="#fff" stroke="#D3D9DD"/>
+          <path d="M106 41.5h6v6h-6z" fill="#2F6B4F"/><path d="M107.2 41.5v-1.6a1.8 1.8 0 0 1 3.6 0v1.6" fill="none" stroke="#2F6B4F" stroke-width="1.2"/>
+          <rect x="118" y="41" width="80" height="6" rx="3" fill="#D9DFE2"/>
+          <rect x="52" y="74" width="150" height="14" rx="3" fill="#1C2733"/>
+          <rect x="52" y="96" width="210" height="7" rx="3.5" fill="#D9DFE2"/><rect x="52" y="109" width="180" height="7" rx="3.5" fill="#D9DFE2"/>
+          <rect x="52" y="128" width="70" height="20" rx="4" fill="#2F6B4F"/>
+          <rect x="52" y="166" width="88" height="70" rx="6" fill="#F1F5F2"/><rect x="148" y="166" width="88" height="70" rx="6" fill="#F1F5F2"/><rect x="244" y="166" width="84" height="70" rx="6" fill="#F1F5F2"/>
+          <rect x="62" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/><rect x="158" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/><rect x="254" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/>
+          <!-- phone -->
+          <g class="phone">
+            <rect x="318" y="120" width="96" height="164" rx="14" fill="#1C2733"/>
+            <rect x="325" y="132" width="82" height="140" rx="6" fill="#fff"/>
+            <rect x="333" y="142" width="52" height="8" rx="3" fill="#1C2733"/>
+            <rect x="333" y="156" width="66" height="5" rx="2.5" fill="#D9DFE2"/><rect x="333" y="165" width="58" height="5" rx="2.5" fill="#D9DFE2"/>
+            <rect x="333" y="178" width="40" height="14" rx="3" fill="#2F6B4F"/>
+            <rect x="333" y="200" width="66" height="30" rx="4" fill="#F1F5F2"/><rect x="333" y="236" width="66" height="26" rx="4" fill="#F1F5F2"/>
+          </g>
+          <!-- security shield -->
+          <g class="shield">
+            <path d="M54 8l40 14v26c0 26-18 42-40 50-22-8-40-24-40-50V22z" fill="#2F6B4F"/>
+            <path d="M54 16l32 11v21c0 21-14 34-32 41-18-7-32-20-32-41V27z" fill="#3D8A63"/>
+            <path d="M40 50l10 10 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </figure>
       <div class="copy">
-        <p>I run Murrar Web Design from Akron, Ohio. I have a bachelor's degree in Computer Information Systems and Cybersecurity from the University of Akron, with a minor and hands-on experience in networking. So I build every site with security in mind from the start, not as an afterthought.</p>
-        <p>I work with a small number of businesses at a time, and I handle everything by email. You'll always deal with me directly, and you'll always know what you're paying for.</p>
+        <h2 id="about-title">Built secure from day one</h2>
+        <p>Every site I build is set up with HTTPS, kept up to date, and checked for weak spots. My background is in cybersecurity: a B.S. in Computer Information Systems and Cybersecurity from the University of Akron, with a minor and hands-on experience in networking.</p>
+        <p>Feel free to email me at any time, about anything on your site. I'll get back to you.</p>
         <ul class="promises">
-          <li>Written fixed price before any work</li>
+          <li>Price agreed in writing before any work</li>
           <li>Secure setup on every site</li>
           <li>Your site, your domain, no lock-in</li>
         </ul>
@@ -412,6 +478,14 @@
       if (navigator.clipboard) navigator.clipboard.writeText('kmurrar@murrarwebdesign.com').then(done, function () {});
     });
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    var steps = document.querySelector('.steps');
+    if (steps && !reduce && 'IntersectionObserver' in window) {
+      steps.classList.add('ready');
+      new IntersectionObserver(function (es, ob) {
+        es.forEach(function (e) { if (e.isIntersecting) { steps.classList.add('shown'); ob.disconnect(); } });
+      }, { threshold: 0.4 }).observe(steps);
+    }
   })();
 </script>
 </body>
