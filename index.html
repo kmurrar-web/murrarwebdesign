@@ -3,274 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murrar Web Design · Websites for small businesses</title>
-<meta name="description" content="Secure, phone-friendly websites for small businesses, with fixed prices. Run by Karim Murrar in Akron, Ohio. Everything by email.">
+<title>Murrar Web Design | Websites for small businesses</title>
+<meta name="description" content="Secure, phone-friendly websites for small businesses, with clear prices agreed before any work starts. Run by Karim Murrar in Akron, Ohio. Everything by email.">
+<meta name="theme-color" content="#17222D">
+<link rel="canonical" href="https://murrarwebdesign.com/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Murrar Web Design">
-<meta property="og:description" content="Secure, phone-friendly websites for small businesses, with fixed prices.">
+<meta property="og:description" content="Secure, phone-friendly websites for small businesses, with clear prices agreed before any work starts.">
 <meta property="og:url" content="https://murrarwebdesign.com/">
+<meta property="og:image" content="https://murrarwebdesign.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preload" href="source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+    src: url(source-serif-4-latin-opsz-normal.woff2) format("woff2-variations"); }
+  @font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(libre-franklin-latin-wght-normal.woff2) format("woff2-variations"); }
+
   :root {
-    --chalk: #F5F7F4;
-    --white: #FFFFFF;
-    --ink: #1C2733;
-    --slate: #5B6875;
-    --line: #D9DFE2;
-    --yellow: #FFCB3D;
-    --green: #2F6B4F;
-    --red: #C8402F;
+    /* color: see DESIGN.md */
+    --chalk: #F3F5F1;      /* page ground */
+    --white: #FFFFFF;      /* raised surfaces */
+    --ink: #17222D;        /* text, dark bands, secondary buttons */
+    --ink-2: #22313F;      /* hover on ink */
+    --slate: #52606C;      /* muted text */
+    --line: #D6DDDF;       /* borders, rules */
+    --sun: #FFC83A;        /* primary action, highlight */
+    --sun-2: #FFB800;      /* primary hover */
+    --green: #2B694B;      /* secure, fixed, success */
+    --green-soft: #E1EEE6;
+    --red: #B5382A;        /* warnings, the "before" state */
+    --red-soft: #F8E5E1;
+    --on-ink: #B8C4CE;     /* muted text on ink */
+
     --display: "Source Serif 4", Georgia, "Times New Roman", serif;
     --body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-    --wrap: 1120px;
+
+    --wrap: 1160px;
+    --r-s: 6px; --r-m: 12px; --r-l: 18px;
+    --shadow: 0 1px 2px rgba(23,34,45,.06), 0 24px 48px -20px rgba(23,34,45,.28);
+    --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--chalk); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--chalk); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   img, svg { display: block; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; letter-spacing: -0.005em; }
-  h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 600; max-width: 22ch; }
   p { margin: 0; }
-  .lede { color: var(--slate); font-size: 1.125rem; max-width: 56ch; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .dark :focus-visible { outline-color: var(--sun); }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: var(--r-s); z-index: 50; }
+  .skip:focus { top: 12px; }
 
-  .btn { display: inline-block; font: 600 1rem/1 var(--body); text-decoration: none; padding: 15px 22px; border-radius: 6px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--white); }
-  .btn:hover { background: #2A394A; }
-  .btn.ghost { background: transparent; color: var(--ink); }
-  .btn.ghost:hover { background: var(--white); }
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-optical-sizing: auto; }
+  h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; max-width: 22ch; text-wrap: balance; }
+  .lede { color: var(--slate); font-size: 1.15rem; line-height: 1.6; max-width: 54ch; }
+  .head { display: grid; gap: 16px; margin-bottom: 52px; }
+
+  /* buttons: one primary (sun), one secondary (ink), one outline */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+         font: 600 1rem/1 var(--body); text-decoration: none; border-radius: var(--r-s); border: 1.5px solid transparent; cursor: pointer;
+         transition: background-color .2s ease, transform .15s var(--ease), box-shadow .2s ease; white-space: nowrap; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--sun); color: var(--ink); box-shadow: 0 2px 0 #D99A00; }
+  .btn.primary:hover { background: var(--sun-2); transform: translateY(-1px); box-shadow: 0 3px 0 #C98E00; }
+  .btn.ink { background: var(--ink); color: var(--white); }
+  .btn.ink:hover { background: var(--ink-2); }
+  .btn.outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.outline:hover { background: var(--white); }
+  .dark .btn.outline { color: var(--white); border-color: rgba(255,255,255,.55); }
+  .dark .btn.outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }
 
   /* header */
-  header { padding: 20px 0; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .mark { display: flex; align-items: center; gap: 10px; font: 600 1.2rem/1 var(--display); text-decoration: none; }
-  .mark svg { width: 34px; height: 34px; }
-  header nav { display: flex; align-items: center; gap: 26px; }
-  header nav a.plain { text-decoration: none; color: var(--slate); font-weight: 500; }
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(243,245,241,.96); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+  header.top.scrolled { border-bottom-color: var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+  .mark { display: flex; align-items: center; gap: 11px; font: 650 1.2rem/1 var(--display); text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
+  .mark svg { width: 36px; height: 36px; flex: none; }
+  header nav { display: flex; align-items: center; gap: 30px; }
+  header nav a.plain { text-decoration: none; color: var(--slate); font-weight: 500; position: relative; }
+  header nav a.plain::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
   header nav a.plain:hover { color: var(--ink); }
-  header .btn { padding: 11px 16px; }
+  header nav a.plain:hover::after { transform: scaleX(1); }
+  header .btn { min-height: 42px; padding: 0 16px; }
 
   /* hero */
-  .hero { padding: 40px 0 88px; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); font-weight: 600; max-width: 13ch; letter-spacing: -0.012em; }
-  .hero h1 mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); color: inherit; padding: 0 2px; }
-  .hero .lede { margin: 22px 0 30px; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero .small { margin-top: 18px; color: var(--slate); font-size: 0.95rem; }
+  .hero { padding: 48px 0 96px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; right: -12%; top: -10%; width: 62%; height: 120%; background:
+      radial-gradient(circle at 1px 1px, rgba(23,34,45,.11) 1px, transparent 1.5px) 0 0 / 22px 22px;
+      -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(2.7rem, 5.6vw, 4.6rem); line-height: 1.02; font-weight: 650; letter-spacing: -0.025em; max-width: 13ch; text-wrap: balance; }
+  .hero h1 .hl { white-space: nowrap;  background: linear-gradient(transparent 62%, var(--sun) 62%, var(--sun) 90%, transparent 90%); padding: 0 .06em; margin: 0 -.06em; }
+  .hero .lede { margin: 26px 0 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--slate); font-size: .92rem; }
+  .trust li { display: flex; align-items: center; gap: 8px; }
+  .trust svg { width: 18px; height: 18px; flex: none; }
 
-  /* the browser that fixes itself */
-  .demo { position: relative; }
-  .browser { background: var(--white); border: 1px solid #C9D1D6; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(28,39,51,.06), 0 18px 40px -12px rgba(28,39,51,.22); }
-  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #D9DFE2; background: #EEF1F3; }
+  /* before / after browser */
+  .browser { background: var(--white); border: 1px solid #C7D0D5; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--shadow); }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: #ECF0F1; }
   .dots { display: flex; gap: 6px; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #CBD2D7; }
-  .url { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid #D3D9DD; border-radius: 999px; padding: 5px 12px; font-size: 0.86rem; min-width: 0; white-space: nowrap; overflow: hidden; }
-  .status { font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
-  .status.bad { color: var(--red); }
-  .status.good { color: var(--green); }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #CBD3D8; }
+  .url { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid #D0D7DB; border-radius: 999px; padding: 6px 13px; font-size: .88rem; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .status { font-weight: 700; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 6px; border-radius: 999px; transition: background-color .3s ease, color .3s ease; }
+  .status.bad { color: var(--red); background: var(--red-soft); }
+  .status.good { color: var(--green); background: var(--green-soft); }
   .status svg { width: 13px; height: 13px; }
-  .screen { position: relative; height: 380px; }
-  .page { position: absolute; inset: 0; transition: opacity .6s ease, transform .6s ease; }
+  .urltext { color: #3B4954; overflow: hidden; text-overflow: ellipsis; }
 
-  /* before: a tired 2012-era site */
-  .before { background: #E8E3C9 repeating-linear-gradient(45deg, transparent 0 14px, rgba(0,0,0,.025) 14px 28px); font-family: "Times New Roman", Times, serif; color: #20208A; text-align: center; padding: 22px 18px; }
-  .before .oldtitle { font: italic 700 2rem/1.1 "Times New Roman", serif; color: #8A1C1C; text-shadow: 2px 2px 0 #E2B34A; }
-  .before .marquee { margin: 12px -18px; background: #20208A; color: #FFF35C; font: 700 0.9rem/1 Arial, sans-serif; padding: 6px 0; white-space: nowrap; overflow: hidden; }
+  .screen { position: relative; height: 410px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .page { position: absolute; inset: 0; }
+
+  /* before: a tired old site */
+  .before { background: #E8E3C9 repeating-linear-gradient(45deg, transparent 0 14px, rgba(0,0,0,.025) 14px 28px); font-family: "Times New Roman", Times, serif; color: #20208A; text-align: center; padding: 26px 20px; }
+  .before .oldtitle { font: italic 700 2.1rem/1.1 "Times New Roman", serif; color: #8A1C1C; text-shadow: 2px 2px 0 #E2B34A; }
+  .before .marquee { margin: 14px -20px; background: #20208A; color: #FFF35C; font: 700 .9rem/1 Arial, sans-serif; padding: 7px 0; white-space: nowrap; overflow: hidden; }
   .before .marquee span { display: inline-block; padding-left: 100%; animation: crawl 9s linear infinite; }
   @keyframes crawl { to { transform: translateX(-100%); } }
-  .before p { font-size: 0.95rem; margin: 8px 0; }
-  .before .tiny { font-size: 0.72rem; color: #555; }
-  .before .construction { display: inline-block; margin: 10px 0; border: 3px dashed #8A1C1C; padding: 6px 12px; font: 700 0.8rem Arial, sans-serif; color: #8A1C1C; background: #FFF35C; }
-  .before .counter { font: 0.72rem "Courier New", monospace; background: #000; color: #5CFF5C; display: inline-block; padding: 2px 6px; margin-top: 6px; }
+  .before p { font-size: .95rem; margin: 8px 0; }
+  .before .tiny { font-size: .74rem; color: #555; }
+  .before .construction { display: inline-block; margin: 10px 0; border: 3px dashed #8A1C1C; padding: 6px 12px; font: 700 .8rem Arial, sans-serif; color: #8A1C1C; background: #FFF35C; }
+  .before .counter { font: .74rem "Courier New", monospace; background: #000; color: #5CFF5C; display: inline-block; padding: 2px 6px; margin-top: 6px; }
 
-  /* after: the fixed site */
-  .after { background: var(--white); padding: 0; display: grid; grid-template-rows: auto 1fr auto; opacity: 0; transform: translateY(10px); }
-  .after .topnav { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
-  .after .topnav b { font-family: var(--body); font-size: 1rem; }
-  .after .topnav span { color: var(--slate); }
-  .after .mid { padding: 24px 20px; display: grid; gap: 12px; align-content: center; background: linear-gradient(160deg, #F1F5F2 0%, #FFFFFF 60%); }
-  .after .mid h3 { font-family: var(--body); font-size: 1.6rem; font-weight: 700; max-width: 15ch; letter-spacing: -0.01em; }
-  .after .mid p { color: var(--slate); font-size: 0.92rem; max-width: 34ch; }
-  .after .mid .cta { justify-self: start; background: var(--green); color: var(--white); font-weight: 700; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; }
-  .after .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); font-size: 0.8rem; }
-  .after .facts div { padding: 12px 14px; border-right: 1px solid var(--line); }
+  /* after: the fixed site, revealed from the left */
+  .after { background: var(--white); display: grid; grid-template-rows: auto 1fr auto; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .after .topnav { display: flex; justify-content: space-between; align-items: center; padding: 15px 22px; border-bottom: 1px solid var(--line); font-size: .86rem; gap: 12px; }
+  .after .topnav b { font: 700 1rem/1 var(--body); white-space: nowrap; }
+  .after .topnav span { color: var(--slate); white-space: nowrap; }
+  .after .mid { padding: 26px 22px; display: grid; gap: 13px; align-content: center; background: linear-gradient(160deg, #EEF4F0 0%, #FFFFFF 65%); }
+  .after .mid h3 { font: 700 1.75rem/1.12 var(--body); max-width: 15ch; letter-spacing: -0.02em; }
+  .after .mid p { color: var(--slate); font-size: .94rem; max-width: 34ch; }
+  .after .mid .cta { justify-self: start; background: var(--green); color: var(--white); font-weight: 700; padding: 11px 17px; border-radius: 8px; font-size: .9rem; }
+  .after .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); font-size: .8rem; }
+  .after .facts div { padding: 12px 16px; border-right: 1px solid var(--line); }
   .after .facts div:last-child { border-right: 0; }
-  .after .facts b { display: block; font-size: 0.86rem; }
+  .after .facts b { display: block; font-size: .86rem; }
   .after .facts span { color: var(--slate); }
 
-  .screen.fixed .before { opacity: 0; transform: scale(.98); }
-  .screen.fixed .after { opacity: 1; transform: none; }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 0; pointer-events: none; z-index: 3; }
+  .handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: var(--ink); }
+  .handle .knob { position: absolute; top: 50%; left: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink);
+                  display: grid; place-items: center; box-shadow: 0 6px 16px rgba(23,34,45,.3); transition: transform .2s var(--ease); }
+  .handle .knob svg { width: 22px; height: 22px; }
+  .screen:hover .knob, .screen.dragging .knob, .range:focus-visible ~ .handle .knob { transform: scale(1.1); }
+  .range:focus-visible ~ .handle .knob { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 4; -webkit-appearance: none; appearance: none; }
+  .tagline { position: absolute; bottom: 12px; z-index: 2; font: 700 .72rem/1 var(--body); letter-spacing: .02em; padding: 6px 9px; border-radius: 999px; pointer-events: none; }
+  .tagline.l { left: 12px; background: var(--green); color: #fff; }
+  .tagline.r { right: 12px; background: var(--red); color: #fff; }
+  .tagline { transition: opacity .2s ease; }
+  .screen.hide-l .tagline.l, .screen.hide-r .tagline.r { opacity: 0; }
 
-  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-  .toggle .seg { display: inline-flex; border: 1px solid #C9D1D6; border-radius: 6px; overflow: hidden; }
-  .toggle button { font: 600 0.92rem/1 var(--body); padding: 10px 16px; border: 0; background: var(--white); color: var(--ink); cursor: pointer; }
-  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
-  .toggle small { color: var(--slate); font-size: 0.85rem; }
+  .under { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; color: var(--slate); font-size: .9rem; flex-wrap: wrap; }
+  .under .drag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+  .under .drag svg { width: 18px; height: 18px; }
 
   /* sections */
-  section { padding: 88px 0; }
+  section { padding: 104px 0; }
   section.band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .head { display: grid; gap: 14px; margin-bottom: 44px; }
 
-  /* fixes: a checklist, because it is one */
-  .fixes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
-  .fixes li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 20px 0; border-top: 1px solid var(--line); }
-  .fixes li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .tick { width: 28px; height: 28px; border-radius: 50%; background: #E3EFE8; display: grid; place-items: center; }
-  .tick svg { width: 16px; height: 16px; }
-  .fixes h3 { font-family: var(--body); font-size: 1.08rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0; }
-  .fixes p { color: var(--slate); }
-  .fixes li .tick { transition: background-color .25s ease, transform .25s ease; }
-  .fixes li .tick path { transition: stroke .25s ease; }
-  .fixes li:hover .tick { background: var(--green); transform: scale(1.08); }
-  .fixes li:hover .tick path { stroke: #fff; }
+  /* problems: a checkup report, each row names the fix that solves it */
+  .report { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .report li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--chalk);
+               transition: border-color .25s ease, background-color .25s ease, transform .25s var(--ease); }
+  .report li:hover { border-color: #B9C5C9; background: var(--white); transform: translateY(-2px); }
+  .sym { position: relative; width: 40px; height: 40px; }
+  .sym span { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; transition: opacity .3s ease, transform .35s var(--ease); }
+  .sym .warn { background: var(--red-soft); }
+  .sym .ok { background: var(--green); opacity: 0; transform: scale(.6) rotate(-30deg); }
+  .sym svg { width: 20px; height: 20px; }
+  .report li:hover .sym .warn { opacity: 0; transform: scale(.6); }
+  .report li:hover .sym .ok { opacity: 1; transform: none; }
+  .report h3 { font: 650 1.12rem/1.3 var(--body); letter-spacing: -0.005em; margin-bottom: 6px; }
+  .report p { color: var(--slate); }
+  .fixedby { display: inline-flex; margin-top: 12px; font: 600 .86rem/1 var(--body); color: var(--green); text-decoration: none; padding: 7px 11px; border-radius: 999px; background: var(--green-soft); transition: background-color .2s ease, color .2s ease; }
+  .fixedby:hover { background: var(--green); color: #fff; }
 
-  /* prices: a price list, read top to bottom */
-  .prices { border: 1px solid #D3D9DD; border-radius: 10px; background: var(--white); overflow: hidden; }
-  .price { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; padding: 24px 28px; border-top: 1px solid var(--line); align-items: baseline;
-           transition: background-color .25s ease; }
-  .price::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--green);
-                   transform: scaleY(0); transition: transform .3s ease; }
-  .price:hover, .price:focus-within { background: #F7FAF8; }
-  .price:hover::before, .price:focus-within::before, .price.popular::before { transform: scaleY(1); }
-  .price .amt { transition: color .25s ease, transform .25s ease; }
-  .price:hover .amt, .price:focus-within .amt { color: var(--green); transform: translateX(-6px); }
-  .price .ask { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; white-space: nowrap; font: 600 0.9rem/1 var(--body); color: var(--green); text-decoration: none;
-                opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; }
-  .price .ask:hover { text-decoration: underline; }
-  .price:hover .ask, .price:focus-within .ask { opacity: 1; transform: none; }
-  .price p { grid-row: 2; }
+  /* prices */
+  .pricing { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: stretch; }
+  .feature { position: relative; background: var(--ink); color: var(--white); border-radius: var(--r-l); padding: 40px 36px 36px; display: flex; flex-direction: column; gap: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  .feature::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid rgba(255,200,58,.09); pointer-events: none; }
+  .feature .tag { align-self: flex-start; font: 700 .8rem/1 var(--body); background: var(--sun); color: var(--ink); border-radius: 999px; padding: 7px 12px; }
+  .feature h3 { font-size: 1.9rem; line-height: 1.1; font-weight: 600; }
+  .feature .amt { font: 650 clamp(2.6rem, 4.4vw, 3.5rem)/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+  .feature p { color: var(--on-ink); max-width: 42ch; }
+  .feature ul { list-style: none; padding: 18px 0 0; margin: 0; display: grid; gap: 14px; border-top: 1px solid rgba(255,255,255,.14); }
+  .feature li { display: flex; gap: 10px; align-items: center; }
+  .feature li svg { width: 18px; height: 18px; flex: none; }
+  .feature .btn { margin-top: auto; align-self: flex-start; }
+  .feature li span { color: var(--on-ink); }
+
+  .plist { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+  .price { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 28px; padding: 24px 28px; border-top: 1px solid var(--line); transition: background-color .25s ease; }
   .price:first-child { border-top: 0; }
-  .price h3 { font-size: 1.35rem; font-weight: 600; }
-  .price .amt { font: 600 1.9rem/1 var(--display); font-variant-numeric: lining-nums; text-align: right; white-space: nowrap; }
-  .price .amt small { font: 400 0.95rem var(--body); color: var(--slate); letter-spacing: 0; }
-  .price p { grid-column: 1; color: var(--slate); max-width: 64ch; }
-  .price.popular { background: #F7FAF8; }
-  .price .tag { display: inline-block; margin-left: 10px; font: 600 0.75rem/1 var(--body); background: #E3EFE8; color: var(--green); border-radius: 999px; padding: 5px 10px; vertical-align: 3px; }
-  .note { margin-top: 18px; color: var(--slate); font-size: 0.95rem; max-width: 70ch; }
+  .price::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--green); transform: scaleY(0); transition: transform .3s var(--ease); }
+  .price:hover, .price:focus-within { background: #F6F9F7; }
+  .price:hover::before, .price:focus-within::before { transform: scaleY(1); }
+  .price h3 { font-size: 1.32rem; font-weight: 600; line-height: 1.25; }
+  .price .amt { font: 650 1.7rem/1.1 var(--display); text-align: right; white-space: nowrap; font-variant-numeric: lining-nums; transition: color .25s ease; }
+  .price .amt small { font: 400 .92rem var(--body); color: var(--slate); }
+  .price:hover .amt, .price:focus-within .amt { color: var(--green); }
+  .price p { grid-column: 1; color: var(--slate); max-width: 52ch; }
+  .price .ask { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; white-space: nowrap; font: 600 .9rem/1 var(--body); color: var(--green); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+  .price .ask:hover { text-decoration-color: currentColor; }
+  .note { margin-top: 22px; color: var(--slate); font-size: .97rem; max-width: 76ch; display: flex; gap: 12px; align-items: flex-start; }
+  .note svg { width: 20px; height: 20px; flex: none; margin-top: 3px; }
 
-  /* steps: a real sequence, so numbers */
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
-  .steps li { counter-increment: s; position: relative; padding-top: 18px; }
-  .steps li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink);
-                     transform-origin: left; transition: transform .6s ease; }
-  .steps.ready li::after { transform: scaleX(0); }
-  .steps.ready.shown li::after { transform: scaleX(1); }
-  .steps.ready.shown li:nth-child(2)::after { transition-delay: .2s; }
-  .steps.ready.shown li:nth-child(3)::after { transition-delay: .4s; }
-  .steps.ready.shown li:nth-child(4)::after { transition-delay: .6s; }
-  .steps li::before { content: counter(s); display: block; font: 600 2.4rem/1 var(--display); margin-bottom: 12px; color: var(--ink); transition: color .25s ease; }
-  .steps li:hover::before { color: var(--green); }
-  .steps h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; letter-spacing: 0; }
+  /* steps: a real sequence */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; position: relative; }
+  .steps li { position: relative; padding-top: 72px; }
+  .steps li::before { content: attr(data-n); position: absolute; top: 0; left: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--chalk); border: 2px solid var(--ink); display: grid; place-items: center;
+                      font: 650 1.35rem/1 var(--display); z-index: 1; transition: background-color .25s ease, color .25s ease; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; top: 25px; left: 60px; right: -24px; height: 2px; background: var(--line); }
+  .steps li:hover::before { background: var(--ink); color: var(--white); }
+  .steps h3 { font: 650 1.1rem/1.3 var(--body); margin-bottom: 8px; }
   .steps p { color: var(--slate); }
+  .split { margin-top: 56px; }
+  .split .lbl { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; color: var(--slate); margin-bottom: 10px; }
+  .split .lbl b { color: var(--ink); }
+  .split .bar2 { display: grid; grid-template-columns: 30fr 70fr; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; background: var(--white); }
+  .split .bar2 i:first-child { background: var(--sun); }
+  .split .bar2 i:last-child { background: var(--ink); }
 
-  /* about */
-  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .art { margin: 0; }
-  .art svg { width: 100%; height: auto; display: block; }
-  .art .shield { animation: float 5s ease-in-out infinite; transform-origin: 54px 50px; }
-  .art .phone { transition: transform .4s ease; }
-  .art:hover .phone { transform: translateY(-6px); }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-
-  .about .copy { display: grid; gap: 16px; max-width: 60ch; }
-  .about .copy p { color: #33414F; }
-  .promises { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-  .promises li { display: flex; gap: 10px; align-items: baseline; }
-  .promises li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--green); transform: translateY(-1px); }
+  /* security */
+  .sec .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .check { position: relative; background: var(--ink); color: var(--white); border-radius: var(--r-l); padding: 34px 32px 30px; box-shadow: var(--shadow); }
+  .check .shield { position: absolute; top: -34px; right: 28px; width: 84px; height: 96px; animation: float 5s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .check h3 { font-size: 1.45rem; font-weight: 600; margin-bottom: 22px; padding-right: 100px; }
+  .check ul { list-style: none; padding: 0; margin: 0; }
+  .check li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .check li span { color: #E7EDF1; }
+  .check li b { display: inline-flex; align-items: center; gap: 6px; color: #8FD3AE; font: 650 .88rem/1 var(--body); white-space: nowrap; }
+  .check li b svg { width: 16px; height: 16px; }
+  .check .url2 { margin-top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.07); border-radius: 999px; padding: 9px 14px; font-size: .9rem; color: var(--on-ink); }
+  .check .url2 svg { width: 14px; height: 14px; }
+  .sec .copy { display: grid; gap: 18px; max-width: 58ch; }
+  .sec .copy p { color: #33414E; }
+  .cred { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-m); }
+  .cred svg { width: 44px; height: 44px; }
+  .cred b { display: block; font-weight: 650; line-height: 1.35; }
+  .cred span { color: var(--slate); font-size: .95rem; }
+  .promises { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+  .promises li { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+  .promises svg { width: 20px; height: 20px; flex: none; }
 
   /* contact */
-  .contact { background: var(--ink); color: var(--white); }
-  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-  .contact h2 { color: var(--white); }
-  .contact .lede { color: #B9C4CE; margin-top: 16px; }
-  .mailcard { background: var(--white); color: var(--ink); border-radius: 10px; padding: 28px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); display: grid; gap: 14px; }
-  .mailcard .addr { font: 600 clamp(1rem, 2.1vw, 1.2rem)/1.3 var(--body); word-break: break-all; }
-  .mailcard p { color: var(--slate); font-size: 0.95rem; }
-  .mailcard .row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .mailcard button.btn { cursor: pointer; }
+  .contact { background: var(--ink); color: var(--white); padding: 112px 0; position: relative; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 1.5px) 0 0 / 22px 22px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000); mask-image: linear-gradient(90deg, transparent 30%, #000); pointer-events: none; }
+  .contact .wrap { position: relative; }
+  .contact h2 { color: var(--white); max-width: none; }
+  .contact .lede { color: var(--on-ink); margin-top: 18px; }
+  .bigmail { display: inline-block; margin: 44px 0 30px; font: 600 clamp(1.55rem, 5.4vw, 4.2rem)/1.05 var(--display); letter-spacing: -0.02em; color: var(--white); text-decoration: none; overflow-wrap: break-word;
+             background: linear-gradient(var(--sun), var(--sun)) 0 100% / 0 4px no-repeat; padding-bottom: 8px; transition: background-size .45s var(--ease); }
+  .bigmail:hover { background-size: 100% 4px; }
+  .contact .small { margin-top: 18px; color: var(--on-ink); font-size: .95rem; }
 
-  footer { padding: 30px 0 40px; color: var(--slate); font-size: 0.92rem; }
+  footer { padding: 30px 0 40px; color: var(--slate); font-size: .93rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-  @media (max-width: 920px) {
-    .hero .wrap, .about .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .steps { grid-template-columns: repeat(2, 1fr); }
-    .fixes { grid-template-columns: 1fr; }
-    .fixes li:nth-last-child(2) { border-bottom: 0; }
+  /* load entrance: one orchestrated moment in the hero */
+  .rise { animation: rise .8s var(--ease) both; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; } .rise.d4 { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .sec .wrap, .pricing { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .pricing { gap: 20px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+    .steps li:nth-child(2)::after { display: none; }
+    .check { margin-top: 30px; }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 700px) {
+    .report { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 1rem; }
+    .wrap { padding: 0 20px; }
     header nav a.plain { display: none; }
-    .hero { padding-top: 16px; }
-    .screen { height: 420px; }
-    .browser { box-shadow: 0 12px 28px -12px rgba(28,39,51,.25); }
-    .steps { grid-template-columns: 1fr; }
-    .price { grid-template-columns: 1fr; padding: 22px 20px; }
-    .price .amt { text-align: left; }
-    .price .ask { grid-column: 1; grid-row: auto; justify-self: start; opacity: 1; transform: none; }
-    .price p { grid-row: auto; }
+    header.top .wrap { height: 64px; }
+    .mark { font-size: 1.08rem; }
+    .mark svg { width: 32px; height: 32px; }
+    .hero { padding: 28px 0 72px; }
+    .hero h1 { font-size: clamp(2.45rem, 11vw, 3rem); }
+    .actions .btn { flex: 1 1 100%; }
+    .screen { height: 440px; }
+    .after .topnav span { display: none; }
     .after .facts { grid-template-columns: 1fr 1fr; }
     .after .facts div:last-child { display: none; }
-    section { padding: 64px 0; }
+    section { padding: 72px 0; }
+    .head { margin-bottom: 36px; }
+    .report li { padding: 20px 18px; grid-template-columns: 36px 1fr; gap: 14px; }
+    .sym { width: 36px; height: 36px; }
+    .feature { padding: 32px 24px 28px; }
+    .price { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; }
+    .price .amt { text-align: left; }
+    .price .ask { grid-column: 1; grid-row: auto; justify-self: start; text-decoration-color: currentColor; padding: 8px 0; }
+    .price p { grid-row: auto; }
+    .steps { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .steps li { padding: 0 0 0 72px; min-height: 52px; }
+    .steps li::after { display: none; }
+    .check { padding: 30px 22px 24px; }
+    .check .shield { width: 66px; height: 76px; top: -28px; right: 18px; }
+    .contact { padding: 80px 0; }
+    .contact .actions .btn { flex: 1 1 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .page { transition: none; }
-    .before .marquee span { animation: none; padding-left: 12px; }
-    .art .shield { animation: none; }
-    .price, .price::before, .price .amt, .price .ask, .steps li::after { transition: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .before .marquee span { padding-left: 12px; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
+<header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Murrar Web Design, home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1C2733"/><path d="M14 46V18l18 18 18-18v28" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <a class="mark" href="#main" aria-label="Murrar Web Design, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17222D"/><path d="M14 46V18l18 18 18-18v28" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="48" r="5" fill="#FFC83A"/></svg>
       Murrar Web Design
     </a>
     <nav aria-label="Main">
       <a class="plain" href="#fixes">What I fix</a>
       <a class="plain" href="#prices">Prices</a>
-      <a class="plain" href="#about">Security</a>
-      <a class="btn" href="#contact">Email me</a>
+      <a class="plain" href="#security">Security</a>
+      <a class="btn ink" href="#contact">Email me</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <h1 id="hero-title">Your website should bring in customers, not scare them off.</h1>
-        <p class="lede">I build and fix websites for small businesses: secure, easy to use on a phone, and quick to load. Clear prices, agreed in writing before any work starts.</p>
-        <div class="actions">
-          <a class="btn" href="#contact">Get a free website check</a>
-          <a class="btn ghost" href="#prices">See prices</a>
+        <h1 id="hero-title" class="rise">Your website should bring in customers, not <span class="hl">scare them off.</span></h1>
+        <p class="lede rise d1">I build and fix websites for small businesses: secure, easy to use on a phone, and quick to load. Clear prices, agreed in writing before any work starts.</p>
+        <div class="actions rise d2">
+          <a class="btn primary" href="#contact">Get a free website check</a>
+          <a class="btn outline" href="#prices">See prices</a>
         </div>
-        <p class="small">Everything happens by email, so you can reply whenever suits you.</p>
+        <ul class="trust rise d3">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Price agreed in writing</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything by email</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your site stays yours</li>
+        </ul>
       </div>
 
-      <div class="demo">
-        <div class="browser" role="img" aria-label="An example of an outdated business website with a Not secure warning, turning into a clean, secure version.">
+      <div class="demo rise d4">
+        <div class="browser">
           <div class="bar" aria-hidden="true">
             <div class="dots"><i></i><i></i><i></i></div>
             <div class="url">
-              <span class="status bad" id="status">
-                <svg viewBox="0 0 16 16"><path d="M8 1.5 15 14H1z" fill="currentColor"/><path d="M8 6v4M8 11.6v.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span id="statusText">Not secure</span>
-              </span>
-              <span id="urltext">http://yourbusiness.com</span>
+              <span class="status bad" id="status"><svg viewBox="0 0 16 16" id="statusIcon"><path d="M8 1.5 15 14H1z" fill="currentColor"/><path d="M8 6v4M8 11.6v.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span id="statusText">Not secure</span></span>
+              <span class="urltext" id="urltext">http://yourbusiness.com</span>
             </div>
           </div>
-          <div class="screen" id="screen" aria-hidden="true">
-            <div class="page before">
+          <div class="screen" id="screen">
+            <div class="page before" aria-hidden="true">
               <div class="oldtitle">Welcome to Our Website!!!</div>
               <div class="marquee"><span>*** NOW OPEN SATURDAYS *** CALL FOR PRICES *** BEST IN TOWN SINCE 1998 ***</span></div>
               <p>Click <u>HERE</u> to view our services (PDF, 14 MB)</p>
@@ -280,8 +377,8 @@
               <div class="counter">Visitors: 000417</div>
               <p class="tiny">© 2014 Your Business. All rights reserved.</p>
             </div>
-            <div class="page after">
-              <div class="topnav"><b>Your Business</b><span>Services · Hours · Contact</span></div>
+            <div class="page after" aria-hidden="true">
+              <div class="topnav"><b>Your Business</b><span>Services, Hours, Contact</span></div>
               <div class="mid">
                 <h3>Open today until 6pm. Book in two taps.</h3>
                 <p>Up-to-date hours, clear prices, and a booking form that works on any phone.</p>
@@ -290,17 +387,16 @@
               <div class="facts">
                 <div><b>Secure</b><span>Padlock, no warnings</span></div>
                 <div><b>Phone-friendly</b><span>Fits every screen</span></div>
-                <div><b>Fast</b><span>Loads in about a second</span></div>
+                <div><b>Fast</b><span>Loads quickly</span></div>
               </div>
             </div>
+            <input class="range" id="range" type="range" min="0" max="100" value="4" step="1" aria-label="Compare an outdated website (before) with a fixed one (after)" aria-valuetext="Showing the old website">
+            <div class="handle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#17222D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </div>
-        <div class="toggle">
-          <div class="seg" role="group" aria-label="Show example website">
-            <button type="button" id="bBefore" aria-pressed="true">Before</button>
-            <button type="button" id="bAfter" aria-pressed="false">After</button>
-          </div>
-          <small>An example, not a real client.</small>
+        <div class="under">
+          <span class="drag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to compare</span>
+          <span>An example, not a real client.</span>
         </div>
       </div>
     </div>
@@ -312,19 +408,19 @@
         <h2 id="fixes-title">The problems I fix most often</h2>
         <p class="lede">Most small-business sites lose customers for the same few reasons. Each one is fixable, usually in days.</p>
       </div>
-      <ul class="fixes">
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>A "Not secure" warning</h3><p>Browsers warn visitors away from sites without a padlock (HTTPS). I set it up properly so the warning disappears.</p></div></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Hard to use on a phone</h3><p>Most visitors arrive on a phone. Tiny text and sideways scrolling send them to a competitor.</p></div></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Old hours, prices or menus</h3><p>Out-of-date details make people wonder if you're still open. I'll update them, or set the site up so you can.</p></div></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>Slow to load</h3><p>Every extra second loses visitors. I shrink oversized images and strip out old code.</p></div></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>No easy way to get in touch</h3><p>A simple quote or booking form turns a visitor into a customer, even after you've closed for the day.</p></div></li>
-        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div><h3>No website at all</h3><p>A clean site with your hours, services and a way to reach you is often all a local business needs.</p></div></li>
+      <ul class="report">
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>A "Not secure" warning</h3><p>Browsers warn visitors away from sites without a padlock (HTTPS). I set it up properly so the warning disappears.</p><a class="fixedby" href="#p-quick">Fixed by a quick fix</a></div></li>
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>Hard to use on a phone</h3><p>Most visitors arrive on a phone. Tiny text and sideways scrolling send them to a competitor.</p><a class="fixedby" href="#p-quick">Fixed by a quick fix</a></div></li>
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>Old hours, prices or menus</h3><p>Out-of-date details make people wonder if you're still open. I'll update them, or set the site up so you can.</p><a class="fixedby" href="#p-quick">Fixed by a quick fix</a></div></li>
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>Slow to load</h3><p>Every extra second loses visitors. I shrink oversized images and strip out old code.</p><a class="fixedby" href="#p-quick">Fixed by a quick fix</a></div></li>
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>No easy way to get in touch</h3><p>A simple quote or booking form turns a visitor into a customer, even after you've closed for the day.</p><a class="fixedby" href="#p-addon">Fixed by the booking add-on</a></div></li>
+        <li><span class="sym" aria-hidden="true"><span class="warn"><svg viewBox="0 0 20 20"><path d="M10 3.5 17 16H3z" fill="#B5382A"/><path d="M10 8v3.6M10 13.5v.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ok"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <div><h3>No website at all</h3><p>A clean site with your hours, services and a way to reach you is often all a local business needs.</p><a class="fixedby" href="#p-starter">Fixed by a starter site</a></div></li>
       </ul>
     </div>
   </section>
@@ -335,29 +431,40 @@
         <h2 id="prices-title">Clear prices, agreed before I start</h2>
         <p class="lede">No hourly billing and no surprise invoices. You get a written quote first, and the price is agreed before any work starts.</p>
       </div>
-      <div class="prices">
-        <div class="price">
-          <h3>Quick fix</h3><div class="amt">$10–$80</div>
-          <p>One problem solved on your current site: the "Not secure" warning, a page that breaks on phones, or out-of-date details. The price depends on what's needed and how tricky it is.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
-        </div>
-        <div class="price">
-          <h3>Starter site</h3><div class="amt">$250</div>
-          <p>A clean site with your services, hours, location and a contact form. Good for a business with no site yet.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
-        </div>
-        <div class="price popular">
-          <h3>Business site reconstruct <span class="tag">Most popular</span></h3><div class="amt">$500–$1,000</div>
-          <p>Your site rebuilt from scratch as a modern 4–5 page site: phone-friendly, secure, fast, and with a quote request form. The price depends on what you need.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
-        </div>
-        <div class="price">
-          <h3>Booking or quote add-on</h3><div class="amt">$200–$500</div>
-          <p>Let customers book or request a quote straight from your site, sent to your email. The price depends on the setup.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
-        </div>
-        <div class="price">
-          <h3>Care &amp; audit</h3><div class="amt">$40 <small>/ month</small></div>
-          <p>Each month I keep your site secure and up to date, check its speed and security, and make small changes when you email me. Cancel any time.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
+      <div class="pricing">
+        <article class="feature" id="p-rebuild" aria-labelledby="t-rebuild">
+          <span class="tag">Most popular</span>
+          <h3 id="t-rebuild">Business site reconstruct</h3>
+          <div class="amt">$500–$1,000</div>
+          <p>Your current site rebuilt as a modern site that works for your customers. The price depends on what you need.</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5" fill="none" stroke="#FFC83A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>4–5 pages, built from scratch</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5" fill="none" stroke="#FFC83A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Phone-friendly on every screen</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5" fill="none" stroke="#FFC83A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Secure (HTTPS) and fast to load</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7.5" fill="none" stroke="#FFC83A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A quote request form</li>
+          </ul>
+          <a class="btn primary" href="mailto:kmurrar@murrarwebdesign.com">Ask about a reconstruct</a>
+        </article>
+        <div class="plist">
+          <div class="price" id="p-quick">
+            <h3>Quick fix</h3><div class="amt">$10–$80</div>
+            <p>One problem solved on your current site: the "Not secure" warning, a page that breaks on phones, or out-of-date details. The price depends on what's needed and how tricky it is.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
+          </div>
+          <div class="price" id="p-starter">
+            <h3>Starter site</h3><div class="amt">$250</div>
+            <p>A clean site with your services, hours, location and a contact form. Good for a business with no site yet.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
+          </div>
+          <div class="price" id="p-addon">
+            <h3>Booking or quote add-on</h3><div class="amt">$200–$500</div>
+            <p>Let customers book or request a quote straight from your site, sent to your email. The price depends on the setup.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
+          </div>
+          <div class="price" id="p-care">
+            <h3>Care &amp; audit</h3><div class="amt">$40 <small>/ month</small></div>
+            <p>Each month I keep your site secure and up to date, check its speed and security, and make small changes when you email me. Cancel any time.</p><a class="ask" href="mailto:kmurrar@murrarwebdesign.com">Ask about this</a>
+          </div>
         </div>
       </div>
-      <p class="note">Site builds and add-ons start with a 30% deposit, and the rest is due when your site goes live. Quick fixes are paid when done. Your domain and hosting stay in your name, so you're never locked in to working with me.</p>
+      <p class="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#52606C" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.2" stroke="#52606C" stroke-width="1.8" stroke-linecap="round"/></svg>Site builds and add-ons start with a 30% deposit, and the rest is due when your site goes live. Quick fixes are paid when done. Your domain and hosting stay in your name, so you're never locked in to working with me.</p>
     </div>
   </section>
 
@@ -367,74 +474,57 @@
         <h2 id="steps-title">How it works</h2>
       </div>
       <ol class="steps">
-        <li><h3>Get a free quote</h3><p>Email me your web address or what you need. I reply with what I'd do and the price.</p></li>
-        <li><h3>Pay a 30% deposit</h3><p>The deposit locks in your spot so I can start building.</p></li>
-        <li><h3>I build it</h3><p>You get a private preview and can ask for changes before anything goes live.</p></li>
-        <li><h3>Pay the rest, it goes live</h3><p>Once you're happy, you pay the remaining 70% and your site launches. Then it's yours.</p></li>
+        <li data-n="1"><h3>Get a free quote</h3><p>Email me your web address or what you need. I reply with what I'd do and the price.</p></li>
+        <li data-n="2"><h3>Pay a 30% deposit</h3><p>The deposit locks in your spot so I can start building.</p></li>
+        <li data-n="3"><h3>I build it</h3><p>You get a private preview and can ask for changes before anything goes live.</p></li>
+        <li data-n="4"><h3>Pay the rest, it goes live</h3><p>Once you're happy, you pay the remaining 70% and your site launches. Then it's yours.</p></li>
       </ol>
+      <div class="split">
+        <div class="lbl"><span><b>30%</b> deposit to start</span><span><b>70%</b> when your site goes live</span></div>
+        <div class="bar2" role="img" aria-label="Payment split: 30% deposit to start, 70% when the site goes live"><i></i><i></i></div>
+      </div>
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
+  <section class="sec" id="security" aria-labelledby="sec-title">
     <div class="wrap">
-      <figure class="art" aria-hidden="true">
-        <svg viewBox="0 0 440 300" role="presentation">
-          <!-- laptop-style browser -->
-          <rect x="30" y="30" width="320" height="234" rx="12" fill="#fff" stroke="#C9D1D6"/>
-          <rect x="30" y="30" width="320" height="28" rx="12" fill="#EEF1F3"/><rect x="30" y="46" width="320" height="12" fill="#EEF1F3"/>
-          <circle cx="48" cy="44" r="4" fill="#CBD2D7"/><circle cx="62" cy="44" r="4" fill="#CBD2D7"/><circle cx="76" cy="44" r="4" fill="#CBD2D7"/>
-          <rect x="96" y="36" width="230" height="16" rx="8" fill="#fff" stroke="#D3D9DD"/>
-          <path d="M106 41.5h6v6h-6z" fill="#2F6B4F"/><path d="M107.2 41.5v-1.6a1.8 1.8 0 0 1 3.6 0v1.6" fill="none" stroke="#2F6B4F" stroke-width="1.2"/>
-          <rect x="118" y="41" width="80" height="6" rx="3" fill="#D9DFE2"/>
-          <rect x="52" y="74" width="150" height="14" rx="3" fill="#1C2733"/>
-          <rect x="52" y="96" width="210" height="7" rx="3.5" fill="#D9DFE2"/><rect x="52" y="109" width="180" height="7" rx="3.5" fill="#D9DFE2"/>
-          <rect x="52" y="128" width="70" height="20" rx="4" fill="#2F6B4F"/>
-          <rect x="52" y="166" width="88" height="70" rx="6" fill="#F1F5F2"/><rect x="148" y="166" width="88" height="70" rx="6" fill="#F1F5F2"/><rect x="244" y="166" width="84" height="70" rx="6" fill="#F1F5F2"/>
-          <rect x="62" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/><rect x="158" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/><rect x="254" y="180" width="40" height="6" rx="3" fill="#C9D1D6"/>
-          <!-- phone -->
-          <g class="phone">
-            <rect x="318" y="120" width="96" height="164" rx="14" fill="#1C2733"/>
-            <rect x="325" y="132" width="82" height="140" rx="6" fill="#fff"/>
-            <rect x="333" y="142" width="52" height="8" rx="3" fill="#1C2733"/>
-            <rect x="333" y="156" width="66" height="5" rx="2.5" fill="#D9DFE2"/><rect x="333" y="165" width="58" height="5" rx="2.5" fill="#D9DFE2"/>
-            <rect x="333" y="178" width="40" height="14" rx="3" fill="#2F6B4F"/>
-            <rect x="333" y="200" width="66" height="30" rx="4" fill="#F1F5F2"/><rect x="333" y="236" width="66" height="26" rx="4" fill="#F1F5F2"/>
-          </g>
-          <!-- security shield -->
-          <g class="shield">
-            <path d="M54 8l40 14v26c0 26-18 42-40 50-22-8-40-24-40-50V22z" fill="#2F6B4F"/>
-            <path d="M54 16l32 11v21c0 21-14 34-32 41-18-7-32-20-32-41V27z" fill="#3D8A63"/>
-            <path d="M40 50l10 10 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </figure>
+      <div class="check">
+        <svg class="shield" viewBox="0 0 84 96" aria-hidden="true"><path d="M42 2l38 13v27c0 27-17 44-38 52C21 86 4 69 4 42V15z" fill="#2B694B"/><path d="M42 10l30 10v22c0 22-13 36-30 43-17-7-30-21-30-43V20z" fill="#3B8A61"/><path d="M28 46l10 10 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>On every site I build</h3>
+        <ul>
+          <li><span>HTTPS padlock set up</span><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</b></li>
+          <li><span>Kept up to date</span><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</b></li>
+          <li><span>Checked for weak spots</span><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</b></li>
+        </ul>
+        <div class="url2"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#8FD3AE"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#8FD3AE" stroke-width="1.6"/></svg>https://yourbusiness.com</div>
+      </div>
       <div class="copy">
-        <h2 id="about-title">Built secure from day one</h2>
-        <p>Every site I build is set up with HTTPS, kept up to date, and checked for weak spots. My background is in cybersecurity: a B.S. in Computer Information Systems and Cybersecurity from the University of Akron, with a minor and hands-on experience in networking.</p>
+        <h2 id="sec-title">Built secure from day one</h2>
+        <p>Every site I build is set up with HTTPS, kept up to date, and checked for weak spots. My background is in cybersecurity, so security is part of the build, not an extra.</p>
+        <div class="cred">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#17222D"/><path d="M22 11l13 6-13 6-13-6z" fill="#FFC83A"/><path d="M14 20.5v6c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6" fill="none" stroke="#fff" stroke-width="2"/><path d="M35 17v8" stroke="#FFC83A" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>B.S. in Computer Information Systems and Cybersecurity</b><span>University of Akron, with a minor and hands-on experience in networking</span></div>
+        </div>
         <p>Feel free to email me at any time, about anything on your site. I'll get back to you.</p>
         <ul class="promises">
-          <li>Price agreed in writing before any work</li>
-          <li>Secure setup on every site</li>
-          <li>Your site, your domain, no lock-in</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Price agreed in writing before any work</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Secure setup on every site</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E1EEE6"/><path d="M6 10.4l2.6 2.6L14 7.4" fill="none" stroke="#2B694B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your site, your domain, no lock-in</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+  <section class="contact dark" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div>
-        <h2 id="contact-title">Get a free website check</h2>
-        <p class="lede">Email me your web address. I'll reply within a day or two with what I'd fix and what it would cost. No pressure, and no sales calls.</p>
+      <h2 id="contact-title">Get a free website check</h2>
+      <p class="lede">Email me your web address. I'll reply within a day or two with what I'd fix and what it would cost. No pressure, and no sales calls.</p>
+      <a class="bigmail" href="mailto:kmurrar@murrarwebdesign.com">kmurrar@<wbr>murrarwebdesign.com</a>
+      <div class="actions">
+        <a class="btn primary" href="mailto:kmurrar@murrarwebdesign.com">Write an email</a>
+        <button class="btn outline" type="button" id="copy">Copy address</button>
       </div>
-      <div class="mailcard">
-        <div class="addr">kmurrar@murrarwebdesign.com</div>
-        <p>Include your business name and website, if you have one.</p>
-        <div class="row">
-          <a class="btn" href="mailto:kmurrar@murrarwebdesign.com">Write an email</a>
-          <button class="btn ghost" type="button" id="copy">Copy address</button>
-        </div>
-      </div>
+      <p class="small" id="copyMsg" aria-live="polite">Include your business name and website, if you have one.</p>
     </div>
   </section>
 
@@ -442,7 +532,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Murrar Web Design · Akron, Ohio</span>
+    <span>© <span id="yr">2026</span> Murrar Web Design, Akron, Ohio</span>
     <a href="mailto:kmurrar@murrarwebdesign.com">kmurrar@murrarwebdesign.com</a>
   </div>
 </footer>
@@ -450,42 +540,66 @@
 <script>
   (function () {
     var screen = document.getElementById('screen');
+    var range = document.getElementById('range');
     var status = document.getElementById('status');
     var statusText = document.getElementById('statusText');
     var url = document.getElementById('urltext');
-    var bB = document.getElementById('bBefore'), bA = document.getElementById('bAfter');
-    var lock = '<svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-    var warn = status.querySelector('svg').outerHTML;
-    var touched = false;
-    function show(fixed) {
-      screen.classList.toggle('fixed', fixed);
-      status.className = 'status ' + (fixed ? 'good' : 'bad');
-      status.querySelector('svg').outerHTML = fixed ? lock : warn;
-      statusText.textContent = fixed ? 'Secure' : 'Not secure';
-      url.textContent = fixed ? 'https://yourbusiness.com' : 'http://yourbusiness.com';
-      bB.setAttribute('aria-pressed', String(!fixed));
-      bA.setAttribute('aria-pressed', String(fixed));
-    }
-    bB.addEventListener('click', function () { touched = true; show(false); });
-    bA.addEventListener('click', function () { touched = true; show(true); });
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) show(true);
-    else setTimeout(function () { if (!touched) show(true); }, 2600);
+    var lock = '<svg viewBox="0 0 16 16" id="statusIcon"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    var warn = document.getElementById('statusIcon').outerHTML;
+    var fixedNow = null, touched = false;
 
+    function set(v) {
+      v = Math.max(0, Math.min(100, v));
+      screen.style.setProperty('--pos', v + '%');
+      screen.classList.toggle('hide-l', v < 16); screen.classList.toggle('hide-r', v > 84);
+      var fixed = v >= 50;
+      if (fixed !== fixedNow) {
+        fixedNow = fixed;
+        status.className = 'status ' + (fixed ? 'good' : 'bad');
+        document.getElementById('statusIcon').outerHTML = fixed ? lock : warn;
+        statusText.textContent = fixed ? 'Secure' : 'Not secure';
+        url.textContent = (fixed ? 'https' : 'http') + '://yourbusiness.com';
+      }
+      range.setAttribute('aria-valuetext', v < 10 ? 'Showing the old website' : v > 90 ? 'Showing the fixed website' : 'Showing ' + Math.round(v) + '% of the fixed website');
+    }
+    range.addEventListener('input', function () { touched = true; set(+range.value); });
+    range.addEventListener('pointerdown', function () { touched = true; screen.classList.add('dragging'); });
+    window.addEventListener('pointerup', function () { screen.classList.remove('dragging'); });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { range.value = 64; set(64); }
+    else {
+      set(4);
+      // one sweep on load: the old site turns into the fixed one, then the handle rests mid-way
+      setTimeout(function () {
+        var t0 = null, from = 4, peak = 100, rest = 64;
+        function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function step(ts) {
+          if (touched) return;
+          if (!t0) t0 = ts;
+          var t = (ts - t0) / 1000, v;
+          if (t < 1.5) v = from + (peak - from) * ease(t / 1.5);
+          else if (t < 2.1) v = peak;
+          else if (t < 2.9) v = peak + (rest - peak) * ease((t - 2.1) / .8);
+          else { range.value = rest; set(rest); return; }
+          range.value = v; set(v);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }, 1100);
+    }
+
+    var hdr = document.querySelector('header.top');
+    function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    var msg = document.getElementById('copyMsg'), base = msg.textContent;
     document.getElementById('copy').addEventListener('click', function (e) {
       var b = e.currentTarget;
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy address'; }, 1800); };
+      function done() { b.textContent = 'Copied'; msg.textContent = 'Address copied. Paste it into your email app.'; setTimeout(function () { b.textContent = 'Copy address'; msg.textContent = base; }, 2200); }
       if (navigator.clipboard) navigator.clipboard.writeText('kmurrar@murrarwebdesign.com').then(done, function () {});
     });
     document.getElementById('yr').textContent = new Date().getFullYear();
-
-    var steps = document.querySelector('.steps');
-    if (steps && !reduce && 'IntersectionObserver' in window) {
-      steps.classList.add('ready');
-      new IntersectionObserver(function (es, ob) {
-        es.forEach(function (e) { if (e.isIntersecting) { steps.classList.add('shown'); ob.disconnect(); } });
-      }, { threshold: 0.4 }).observe(steps);
-    }
   })();
 </script>
 </body>
